@@ -1,0 +1,15 @@
+<ul id="lista"></ul>
+
+<script>
+fetch("https://fidelity-strep-whomever.ngrok-free.dev/api/albumes")
+  .then(res => res.json())
+  .then(data => {
+    const lista = document.getElementById("lista");
+
+    data.forEach(album => {
+      const li = document.createElement("li");
+      li.textContent = album.titulo;
+      lista.appendChild(li);
+    });
+  });
+</script>
